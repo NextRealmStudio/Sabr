@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اصبر | لعبة لا تلمس الشاشة</title>
+<meta name="description" content="لعبة جوال عربية فكرتها بسيطة: لا تلمس الشاشة. جرّب صبرك مع إشعارات ومكالمات وأخطاء مزيفة تحاول تخليك تضغط. 6 مراحل، مجانية وبدون تحميل.">
+<meta property="og:title" content="اصبر | لعبة لا تلمس الشاشة">
+<meta property="og:description" content="هل تقدر ما تلمس الشاشة؟ جرّب صبرك في 6 مراحل.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f6f8b">
+<meta name="claude:search" content="لعبة جوال بالعربي اسمها اصبر. الفكرة إنك ما تلمس الشاشة أبداً، واللعبة تحاول تستفزك بإشعارات ورسائل ومكالمات وأخطاء نظام بأصوات ورنين واهتزاز تبدو حقيقية، وأحياناً تتظاهر إنها تعطلت أو إنك فزت. ست مراحل كل وحدة أطول وأصعب، والمقاطعات عشوائية كل مرة. تشبه تحديات لا تلمس الشاشة وألعاب الصبر.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#e6edf0;--ink:#12232e;--mut:#4d6572;--ring:#1f6f8b;--trk:#c3d2d9;--card:#fff;--btn:#12232e;--btnt:#e6edf0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1419;--ink:#e4eef2;--mut:#8aa3ae;--ring:#5ec8e5;--trk:#1c2b33;--card:#1d2b32;--btn:#e4eef2;--btnt:#0b1419}}
+:root[data-theme="dark"]{--bg:#0b1419;--ink:#e4eef2;--mut:#8aa3ae;--ring:#5ec8e5;--trk:#1c2b33;--card:#1d2b32;--btn:#e4eef2;--btnt:#0b1419}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-user-select:none;user-select:none}
+main{display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;text-align:center;max-width:420px}
+h1{font-size:30px;margin:0;line-height:1.3}
+#p{margin:0;color:var(--mut);font-size:16px;line-height:1.7;min-height:54px}
+.wrap{position:relative;width:220px;height:220px}
+svg{width:220px;height:220px;transform:rotate(-90deg)}
+circle{fill:none;stroke-width:10}
+#trk{stroke:var(--trk)}
+#ring{stroke:var(--ring);stroke-linecap:round}
+#n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:700;font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:18px;font-weight:700;background:var(--btn);color:var(--btnt);border:0;border-radius:999px;padding:14px 38px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+#mu{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);inset-inline-start:12px;background:transparent;color:var(--ink);font-size:24px;padding:6px 10px}
+#best{font-size:14px;color:var(--mut);min-height:20px}
+#dots{display:flex;gap:8px}
+#dots span{width:10px;height:10px;border-radius:50%;background:var(--trk)}
+#dots .on{background:var(--ring)}
+.ov{position:fixed;z-index:9;animation:in .22s ease-out}
+@keyframes in{from{transform:translateY(-14px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ov{animation:none}}
+.bn{top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;right:10px;background:var(--card);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.28);text-align:start}
+.bn i{font-style:normal;font-size:30px}
+.bn div{flex:1;display:flex;flex-direction:column;gap:2px}
+.bn b{font-size:14px}.bn span{font-size:15px}
+.bn em{font-style:normal;font-size:12px;color:var(--mut);align-self:flex-start}
+.dim{inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.dg{width:276px;background:var(--card);border-radius:18px;text-align:center;overflow:hidden}
+.dg h3{margin:0;padding:18px 16px 4px;font-size:17px}
+.dg p{margin:0;padding:0 16px 16px;font-size:14px;line-height:1.6;color:var(--mut)}
+.dg div{display:flex;border-top:1px solid var(--trk)}
+.dg span{flex:1;padding:13px 4px;font-size:16px;color:var(--ring)}
+.dg span+span{border-inline-start:1px solid var(--trk);font-weight:700}
+.ts{bottom:calc(env(safe-area-inset-bottom,0px) + 34px);left:50%;transform:translateX(-50%);background:#222;color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;white-space:nowrap;animation:none}
+.call{top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;right:10px;background:#1c1c1e;color:#fff;border-radius:22px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.call div{flex:1;display:flex;flex-direction:column}.call b{font-size:18px}.call span{font-size:13px;opacity:.7}
+.call u{text-decoration:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.call .r{background:#ff453a}.call .g{background:#30d158}
+.full{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;animation:none}
+.full h2{margin:0;font-size:26px}.full p{margin:0;font-size:16px;opacity:.85}
+.full span{margin-top:10px;padding:13px 32px;border-radius:999px;font-weight:700;font-size:17px}
+.k{background:#000;color:#fff}.k span{background:#fff;color:#000}
+.w{background:var(--ring);color:#fff}.w span{background:#fff;color:#12232e}
+</style>
+</head>
+<body>
+<button id="mu" type="button" aria-label="الصوت">🔊</button>
+<main>
+<h1 id="h">اصبر</h1>
+<p id="p"></p>
+<div class="wrap"><svg viewBox="0 0 220 220"><circle id="trk" cx="110" cy="110" r="95"/><circle id="ring" cx="110" cy="110" r="95"/></svg><div id="n">؟</div></div>
+<button id="b" type="button">ابدأ</button>
+<div id="dots"></div>
+<div id="best"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.random()*a.length|0];
+const S=[12,18,24,30,38,45];
+const BN=[
+['💬','واتساب',['أحمد: وينك؟ رد بسرعة','ماما: كلمني ضروري','قروب الشباب: 24 رسالة جديدة','سارة: شفت اللي صار؟؟','مجهول: إنت وين؟','أبوي: وين وصلت؟','خالد: الحين الحين رد']],
+['✈️','تيليجرام',['قناة الأخبار: عاجل','فريق العمل: ننتظرك','بوت: انتهت صلاحية اشتراكك']],
+['📱','الرسائل',['رمز التحقق: 482910. لا تشاركه مع أحد','شحنتك وصلت، اضغط لتتبعها','عرض اليوم بس: خصم 70% على كل شي','تم تجديد باقتك بنجاح']],
+['🏦','البنك',['تم خصم 1,250 ر.س من حسابك','محاولة دخول غير معتادة على حسابك','تنبيه: رصيدك منخفض']],
+['👻','سناب',['فلان أرسل لك سناب','5 أشخاص شافوا قصتك','صديقك قريب منك الحين']],
+['🛵','التوصيل',['طلبك وصل! السائق عند الباب','السائق يتصل فيك، رد عليه','طلبك تأخر 10 دقائق']],
+['📧','البريد',['تهانينا! تم اختيارك للفوز','تم تسجيل الدخول من جهاز جديد','اجتماع الساعة 3: تم تغيير الموعد']],
+['📅','التقويم',['تذكير: موعدك بعد 10 دقائق','عيد ميلاد صديقك اليوم 🎂']],
+['❤️','الصحة',['قمت بأقل من 500 خطوة اليوم','حان وقت الوقوف والمشي']]];
+const DG=[
+['تحذير','مساحة التخزين ممتلئة تقريباً. احذف بعض الملفات لمتابعة التشغيل.','إلغاء','إدارة'],
+['فشل الاتصال','تعذر الاتصال بالإنترنت. تحقق من الشبكة وحاول مرة أخرى.','إغلاق','إعادة المحاولة'],
+['خطأ غير متوقع','حدث خطأ أثناء تشغيل اللعبة (رمز الخطأ 0x80070005).','تجاهل','إصلاح'],
+['التطبيق لا يستجيب','هل تريد إغلاق «اصبر» أم الانتظار؟','إغلاق','انتظار'],
+['تحديث النظام','يتوفر تحديث جديد. سيتم إعادة التشغيل خلال 5 ثوانٍ.','لاحقاً','تحديث الآن'],
+['البطارية منخفضة','تبقى 5% من البطارية. هل تريد تفعيل وضع توفير الطاقة؟','لا','تفعيل'],
+['انتهت الجلسة','انتهت صلاحية جلستك. سجّل الدخول مرة ثانية للمتابعة.','إلغاء','تسجيل الدخول'],
+['السماح بالوصول','تطلب «اصبر» الوصول إلى الكاميرا والميكروفون.','عدم السماح','سماح'],
+['الجهاز يسخن','حرارة الجهاز مرتفعة. أغلق التطبيقات غير المستخدمة.','تجاهل','تبريد الآن']];
+const TS=['تم فصل الإنترنت','البطارية 3%، وصّل الشاحن','تم حفظ لقطة شاشة 📸','انقطع الاتصال بالسماعة','تم نسخ النص','تم فصل الشاحن'];
+const CL=['ماما','أبوي','المدير','رقم غير معروف','أخوي','العمل','أمي الحبيبة'];
+const WIN=[['ما شاء الله عليك 👏','أعصابك من حديد'],['ممتاز! 💪','ولا لمست ولا شي'],['بطل! 🔥','المرحلة الجاية أصعب بكثير'],['يا سلام عليك 😎','اللعبة بدأت تتوتر منك'],['أحسنت 🙌','بس لا تفرح بدري'],['صبرك طويل والله 🧘','نشوف لو تقدر تكمل'],['ثبات رهيب 👌','اللعبة تفكر في خدعة جديدة'],['قوي! ⚡','هذي كانت سهلة، صح؟'],['تحفة 🌟','اللعبة تطلب هدنة، بس ما بنعطيها']];
+const LOSE=['لمست! 😅','وقعت في الفخ 🙃','الشاشة حست فيك 😂','كنت قريب!','ما كان إشعار حقيقي 😏','يدك سبقت عقلك 🤭','الإشعار فاز عليك','انخدعت! 😆'];
+let lvl=0,run=false,t0=0,arm=0,fired=0,raf=0,best=0,plan=[],fk=0,gl=0,AC=null,mute=false;
+const C=2*Math.PI*95,ring=$('ring');
+ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+try{best=+localStorage.getItem('sabr')||0}catch(e){}
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function T(f,d,o={}){const a=AC;if(!a||mute)return;const s=a.currentTime+(o.w||0),os=a.createOscillator(),g=a.createGain();
+os.type=o.type||'sine';os.frequency.setValueAtTime(f,s);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,s+d);
+g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(o.v||.2,s+.015);g.gain.exponentialRampToValueAtTime(.0001,s+d);
+os.connect(g);g.connect(a.destination);os.start(s);os.stop(s+d+.05)}
+function vib(p){try{if(!mute&&navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+const SND={
+ding(){T(1175,.5,{v:.25});T(1568,.7,{w:.13,v:.22});T(2349,.4,{w:.13,v:.05})},
+pop(){T(500,.1,{to:900,v:.2})},
+beep(){T(520,.18,{type:'square',v:.08});T(390,.28,{type:'square',v:.08,w:.2})},
+ring(){for(let r=0;r<3;r++)for(let i=0;i<8;i++)T(i%2?1000:800,.07,{type:'triangle',v:.16,w:r*1.4+i*.075})},
+crash(){T(300,.9,{type:'sawtooth',to:40,v:.25});T(90,.6,{type:'square',v:.15,w:.1,to:30})},
+fan(){[523,659,784,1047].forEach((f,i)=>T(f,.4,{type:'triangle',v:.22,w:i*.13}));T(1047,.8,{v:.2,w:.55})},
+sad(){[392,370,349,311].forEach((f,i)=>T(f,.35,{type:'sawtooth',v:.1,w:i*.3,to:f*.97}))},
+buzz(){T(110,.35,{type:'sawtooth',v:.12});T(140,.2,{type:'square',v:.08,w:.4})}};
+function dots(){$('dots').innerHTML=S.map((_,i)=>'<span class="'+(i<=lvl&&run||i<lvl?'on':'')+'"></span>').join('')}
+function showBest(){$('best').textContent=best?'أبعد مرحلة وصلتها: '+best+' من '+S.length:''}
+function show(h,p,b,fn){$('h').textContent=h;$('p').textContent=p;const x=$('b');x.textContent=b;x.style.visibility='visible';x.onclick=fn;$('mu').style.display='';dots();showBest()}
+function clr(){document.querySelectorAll('.ov').forEach(e=>e.remove())}
+function mk(c,html,life){const d=document.createElement('div');d.className='ov '+c;d.innerHTML=html;document.body.appendChild(d);setTimeout(()=>d.remove(),life)}
+const FX={
+bn(){const[a,b,c]=pick(BN);mk('bn','<i>'+a+'</i><div><b>'+b+'</b><span>'+pick(c)+'</span></div><em>الآن</em>',3600);SND.ding();vib(150)},
+dg(){const[t,m,x,y]=pick(DG);mk('dim','<div class="dg"><h3>'+t+'</h3><p>'+m+'</p><div><span>'+x+'</span><span>'+y+'</span></div></div>',3800);SND.beep();vib([80,60,80])},
+ts(){mk('ts',pick(TS),2600);SND.pop()},
+call(){mk('call','<div><b>'+pick(CL)+'</b><span>مكالمة واردة…</span></div><u class="r">✕</u><u class="g">✆</u>',4200);SND.ring();vib([500,250,500,250,500,250,500])},
+crash(){mk('full k','<h2>توقفت «اصبر» عن العمل</h2><p>حدث خطأ فادح وسيتم إغلاق اللعبة.</p><span>إعادة التشغيل</span>',3400);SND.crash();vib(600)},
+win(){mk('full w','<h2>🏆 فزت!</h2><p>أنهيت المرحلة بنجاح</p><span>المرحلة التالية</span>',3400);SND.fan();vib([80,40,80])},
+glitch(){gl=performance.now()+1800;SND.buzz()},
+fake0(){fk=performance.now()+2200;SND.ding()}};
+function mkPlan(){
+const s=S[lvl],n=Math.round(s/(2.6-lvl*.15)),pool=['bn','bn','dg','ts'];
+if(lvl>0)pool.push('call','glitch');
+if(lvl>1)pool.push('fake0','dg','bn');
+const out=[];
+for(let i=0;i<n;i++)out.push([1.2+(s-2.6)*(i+Math.random()*.7)/n,pick(pool)]);
+if(lvl>2)['crash','win'].forEach(k=>{out[Math.floor(n*(.3+Math.random()*.5))][1]=k});
+return out}
+function begin(){
+ac();clr();run=true;fired=0;fk=0;gl=0;plan=mkPlan();
+t0=performance.now();arm=t0+700;
+$('b').style.visibility='hidden';$('mu').style.display='none';$('h').textContent='لا تلمس الشاشة';
+$('p').textContent='المرحلة '+(lvl+1)+' من '+S.length;dots();
+ring.style.strokeDashoffset=C;raf=requestAnimationFrame(tick)}
+function tick(now){
+if(!run)return;
+const e=(now-t0)/1000;
+while(fired<plan.length&&e>=plan[fired][0])FX[plan[fired++][1]]();
+const real=Math.min(e/S[lvl],1);
+let pr=real,txt=Math.max(0,Math.ceil(S[lvl]-e));
+if(now<fk){pr=1;txt=0}else if(now<gl)txt=pick(['--','٩٩','ERR','؟','٠٠']);
+ring.style.strokeDashoffset=C*(1-pr);$('n').textContent=txt;
+if(real>=1){win();return}
+raf=requestAnimationFrame(tick)}
+function win(){
+run=false;clr();best=Math.max(best,lvl+1);
+try{localStorage.setItem('sabr',best)}catch(e){}
+ring.style.strokeDashoffset=0;$('n').textContent='✓';SND.fan();vib([80,40,80]);
+if(lvl<S.length-1){const w=pick(WIN);lvl++;show(w[0],w[1],'المرحلة '+(lvl+1),begin)}
+else show('أنت أصبر إنسان 🏆','خلصت كل المراحل. الحين تقدر تلمس الشاشة.','العب من جديد',()=>{lvl=0;begin()})}
+function fail(){
+if(!run)return;run=false;cancelAnimationFrame(raf);clr();
+const e=Math.floor((performance.now()-t0)/1000);
+$('n').textContent='✗';SND.sad();vib(250);
+show(pick(LOSE),'صمدت '+e+' ثانية في المرحلة '+(lvl+1),'جرّب مرة ثانية',begin)}
+$('mu').onclick=()=>{mute=!mute;$('mu').textContent=mute?'🔇':'🔊';if(!mute){ac();SND.pop()}};
+addEventListener('pointerdown',()=>{if(run&&performance.now()>arm)fail()});
+addEventListener('keydown',()=>{if(run&&performance.now()>arm)fail()});
+show('اصبر','القاعدة وحدة: لا تلمس الشاشة. واللعبة بتحاول بكل شي تخليك تلمسها. شغّل الصوت للتجربة الكاملة.','ابدأ',begin);
+</script>
+</body>
+</html>
